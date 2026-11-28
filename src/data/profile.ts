@@ -83,19 +83,19 @@ export const ABOUT_BIO = {
   lead: 'Physics rigor applied to software architecture, print-grade typography, and production web systems.',
   paragraphs: [
     'I am Satya Prakash (spdedsec), a B.Sc. Physics undergraduate, full-stack & systems developer, and founder of Velvex Labs based in Patna, India. Across 102 public repositories as a GitHub Developer Program member, my work spans from static-first storefronts and high-integrity payment backends to bytecode virtual machines and terminal interfaces.',
-    'Beyond software, I am a self-published STEM author and LaTeX/Typst typesetter — authoring 6"×9" technical monographs such as a 266+ page bilingual Typst science question bank and an 84-page LaTeX/TikZ revision manual compiled with zero overfull box errors. That same Swiss print discipline shapes every interface I ship: strict hierarchy, measurable performance, and zero decorative bloat.',
+    'Beyond software, I am a published STEM author and LaTeX/Typst typesetter — authoring bilingual science question banks, technical monographs, and illustrated LaTeX/TikZ revision manuals. That same Swiss print discipline shapes every interface I ship: strict hierarchy, measurable performance, and zero decorative bloat.',
   ],
   credentials: [
     { label: 'Education', value: 'B.Sc. Physics Undergraduate' },
     { label: 'Membership', value: 'GitHub Developer Program (102 public repos)' },
     { label: 'Studio', value: 'Velvex Labs (velvexlabs.in)', href: 'https://www.velvexlabs.in/' },
-    { label: 'Publishing', value: 'Self-Published STEM Author · LaTeX / Typst' },
+    { label: 'Publishing', value: 'Published STEM Author · LaTeX / Typst' },
   ],
 } as const;
 
 export const CONTACT_LINKS: ContactLinks = {
-  email: 'legendsatya7272@gmail.com',
-  mailtoHref: 'mailto:legendsatya7272@gmail.com?subject=Project%20Enquiry%20%E2%80%94%20Satya%20Prakash',
+  email: 'spdedsec@hotmail.com',
+  mailtoHref: 'mailto:spdedsec@hotmail.com?subject=Project%20Enquiry%20%E2%80%94%20Satya%20Prakash',
   whatsappHref: 'https://wa.me/919709488957',
   whatsappDisplay: 'WhatsApp (+91 97094 88957)',
   githubHref: 'https://github.com/spdedsec',

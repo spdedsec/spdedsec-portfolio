@@ -17,7 +17,7 @@ export interface ServiceCategory {
 function buildEnquiryMailto(packageName: string): string {
   const subject = `Project Enquiry: ${packageName}`;
   const body = `Hi Satya,\n\nI would like to enquire about the "${packageName}" package.\n\nProject brief / timeline:\n`;
-  return `mailto:legendsatya7272@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  return `mailto:spdedsec@hotmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 export const SERVICE_CATEGORIES: readonly ServiceCategory[] = [

@@ -31,13 +31,13 @@ export const PROJECTS: readonly ProjectEntry[] = [
     title: 'Shae Apparels',
     category: 'Full-Stack D2C E-Commerce',
     summary:
-      'Production heavyweight garment storefront (320–480 GSM) engineered with server-verified cart pricing, Razorpay HMAC-SHA256 webhook verification, automated Qikink print-on-demand dispatch, Resend transactional receipts, and passwordless Supabase OTP authentication.',
-    stack: ['Next.js 15', 'React 19', 'TypeScript', 'Supabase RLS', 'Razorpay', 'Qikink POD', 'Resend'],
+      'Custom minimalist streetwear storefront engineered for speed without template bloat. Features server-verified cart pricing, Razorpay checkout and webhook verification, Resend transactional receipts, spotlight search, and passwordless Supabase OTP authentication.',
+    stack: ['Next.js', 'React', 'TypeScript', 'Supabase RLS', 'Razorpay', 'Resend', 'Vercel'],
     proofPoints: [
-      '17 App Router API routes covering checkout, webhooks, 6-hour cron sync & admin diagnostics',
-      'Server-side price validation & HMAC-SHA256 signature verification on checkout/webhooks',
-      'Qikink POD integration enforcing <=15-char order identifiers with idempotent fulfillment',
-      'Height/weight size recommender, keyboard shortcuts (/, C, ESC) & 12-probe verification suite',
+      'Custom App Router API handling checkout, signed Razorpay webhooks & admin catalog management',
+      'Server-side cart price validation & cryptographic signature verification on orders',
+      'Passwordless Supabase OTP authentication & automated Resend transactional emails',
+      'Built-in size recommender, spotlight search & keyboard-driven cart navigation',
     ],
     links: [
       {

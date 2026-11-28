@@ -46,7 +46,7 @@ export const CAPABILITIES: readonly CapabilityGroup[] = [
     items: [
       'Apple HIG · Swiss Editorial Grid Systems',
       'LaTeX · TikZ · pgfplots · circuitikz',
-      'Typst 6"×9" Monograph Layouts',
+      'Typst Technical Monograph Layouts',
       'SVG Brand Marks & Design Token Systems',
     ],
   },
