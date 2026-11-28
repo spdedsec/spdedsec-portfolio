@@ -1,0 +1,87 @@
+---
+import { CONTACT_LINKS, FOOTER_CONTENT } from '../data/profile';
+---
+
+<footer
+  id="contact"
+  class="border-t border-hairline bg-bone py-16 sm:py-24"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-8">
+    <p class="font-mono text-xs uppercase tracking-[0.12em] text-charcoal tabular-meta">
+      04 / Contact
+    </p>
+    <h2 class="section-heading font-semibold text-ink max-w-2xl mt-2">
+      {FOOTER_CONTENT.ctaHeading}
+    </h2>
+    <p class="mt-4 max-w-xl text-sm sm:text-base text-charcoal leading-relaxed">
+      {FOOTER_CONTENT.ctaSubcopy}
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center gap-3">
+      <button
+        type="button"
+        data-copy-email={CONTACT_LINKS.email}
+        class="tactile-btn inline-flex items-center gap-3 bg-accent text-bone px-5 py-3 font-mono text-xs sm:text-sm border border-accent hover:bg-ink/90 cursor-pointer"
+      >
+        <span>Copy {CONTACT_LINKS.email}</span>
+        <span aria-hidden="true" class="text-bone/80">⧉</span>
+      </button>
+
+      <a
+        href={CONTACT_LINKS.mailtoHref}
+        class="tactile-btn inline-flex items-center gap-2 border border-ink bg-surface-card px-5 py-3 font-mono text-xs uppercase tracking-[0.08em] text-ink hover:bg-accent hover:text-bone"
+      >
+        Email Directly ↗
+      </a>
+
+      <a
+        href={CONTACT_LINKS.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tactile-btn inline-flex items-center gap-2 border border-hairline bg-surface-card px-5 py-3 font-mono text-xs uppercase tracking-[0.08em] text-ink hover:border-ink"
+      >
+        WhatsApp ↗
+      </a>
+
+      <a
+        href={CONTACT_LINKS.githubHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="tactile-btn inline-flex items-center gap-2 border border-hairline bg-surface-card px-5 py-3 font-mono text-xs uppercase tracking-[0.08em] text-ink hover:border-ink"
+      >
+        GitHub ↗
+      </a>
+    </div>
+
+    <p
+      id="copy-email-status"
+      role="status"
+      aria-live="polite"
+      class="mt-3 min-h-[1.25rem] font-mono text-xs text-ink"
+    ></p>
+
+    <div class="mt-14 pt-6 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-mono text-xs text-charcoal">
+      <p>{FOOTER_CONTENT.copyright}</p>
+      <div class="flex items-center gap-5">
+        <a
+          href={CONTACT_LINKS.studioHref}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="tactile-link hover:text-ink underline decoration-hairline underline-offset-4"
+        >
+          {CONTACT_LINKS.studioDisplay} ↗
+        </a>
+        <a
+          href="#"
+          class="tactile-link hover:text-ink"
+        >
+          Back to top ↑
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+(()=>{const b=document.querySelector('[data-copy-email]'),s=document.getElementById('copy-email-status'),l=b&&b.querySelector('span');if(!(b instanceof HTMLButtonElement)||!s)return;const d=l?l.textContent:'';let t;b.addEventListener('click',async()=>{const e=b.getAttribute('data-copy-email')||'';if(!e)return;let ok=false;try{if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(e);ok=true;}}catch{}if(!ok){try{const a=document.createElement('textarea');a.value=e;a.readOnly=true;a.style.cssText='position:fixed;opacity:0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove();}catch{}}s.textContent=ok?`Copied ${e} to clipboard.`:`Email: ${e}`;if(ok&&l)l.textContent=`Copied ${e}`;clearTimeout(t);t=setTimeout(()=>{s.textContent='';if(l&&d)l.textContent=d;},3500);});})();
+</script>

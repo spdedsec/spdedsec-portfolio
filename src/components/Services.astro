@@ -1,0 +1,94 @@
+---
+import { SERVICE_CATEGORIES, PRICING_FOOTNOTE } from '../data/services';
+---
+
+<section
+  id="services"
+  aria-labelledby="services-heading"
+  class="border-t border-hairline py-16 sm:py-24"
+>
+  <div class="mx-auto max-w-6xl px-4 sm:px-8">
+    <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="font-mono text-xs uppercase tracking-[0.12em] text-charcoal tabular-meta">
+          02 / Services &amp; Transparent Pricing
+        </p>
+        <h2 id="services-heading" class="section-heading font-semibold text-ink mt-2">
+          Services &amp; INR Rate Card
+        </h2>
+      </div>
+      <p class="max-w-md text-sm text-charcoal">
+        Fixed-scope packages with clear turnaround windows, clean handover, and direct engineering execution.
+      </p>
+    </div>
+
+    <div class="mt-10 space-y-12">
+      {
+        SERVICE_CATEGORIES.map((category) => (
+          <div>
+            <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between pb-3 border-b border-ink">
+              <div class="flex items-baseline gap-3">
+                <span class="font-mono text-xs tabular-meta text-charcoal">
+                  {category.index}
+                </span>
+                <h3 class="text-lg sm:text-xl font-semibold tracking-[-0.015em] text-ink">
+                  {category.title}
+                </h3>
+              </div>
+              <p class="text-xs sm:text-sm text-charcoal">{category.subtitle}</p>
+            </div>
+
+            <div class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-px bg-hairline border border-hairline">
+              {category.packages.map((pkg) => (
+                <article class="bg-bone p-6 sm:p-7 flex flex-col justify-between gap-6 min-w-0">
+                  <div>
+                    <div class="flex items-start justify-between gap-4">
+                      <div class="min-w-0">
+                        <h4 class="text-lg font-semibold tracking-[-0.015em] text-ink">
+                          {pkg.name}
+                        </h4>
+                        <p class="mt-1 font-mono text-xs uppercase tracking-[0.08em] text-charcoal tabular-meta">
+                          {pkg.timeline}
+                        </p>
+                      </div>
+                      <p class="font-mono text-xl sm:text-2xl font-medium text-ink tabular-meta shrink-0">
+                        {pkg.price}
+                      </p>
+                    </div>
+
+                    <ul class="mt-5 space-y-2 text-sm text-charcoal">
+                      {pkg.deliverables.map((item) => (
+                        <li class="flex items-start gap-2.5">
+                          <span class="font-mono text-ink select-none" aria-hidden="true">
+                            +
+                          </span>
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div class="pt-4 border-t border-hairline flex items-center justify-between">
+                    <span class="font-mono text-[11px] uppercase tracking-[0.08em] text-charcoal">
+                      Starting rate
+                    </span>
+                    <a
+                      href={pkg.mailtoHref}
+                      class="tactile-btn inline-flex items-center gap-2 border border-ink bg-surface-card px-4 py-2 font-mono text-xs uppercase tracking-[0.08em] text-ink hover:bg-accent hover:text-bone"
+                    >
+                      Enquire ↗
+                    </a>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="mt-8 border-l-2 border-ink pl-4 font-mono text-xs text-charcoal leading-relaxed">
+      {PRICING_FOOTNOTE}
+    </p>
+  </div>
+</section>

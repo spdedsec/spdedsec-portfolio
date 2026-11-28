@@ -1,0 +1,64 @@
+---
+import { Font } from 'astro:assets';
+import '../styles/global.css';
+import { SITE_META, buildPersonJsonLd } from '../data/profile';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = SITE_META.title,
+  description = SITE_META.description,
+} = Astro.props;
+
+const siteBase = Astro.site ? Astro.site.toString() : 'https://spdedsec-portfolio.vercel.app';
+const canonicalUrl = new URL(Astro.url.pathname, siteBase).toString();
+const ogImageUrl = new URL(SITE_META.ogImagePath, siteBase).toString();
+const personJsonLd = buildPersonJsonLd(siteBase);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={SITE_META.author} />
+    <meta name="theme-color" content={SITE_META.themeColor} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={SITE_META.ogImageAlt} />
+    <meta property="og:locale" content={SITE_META.locale} />
+    <meta property="og:site_name" content={SITE_META.brandName} />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={SITE_META.ogImageAlt} />
+
+    <!-- Self-hosted preloaded fonts via Astro Fonts API -->
+    <Font cssVariable="--font-inter" preload />
+    <Font cssVariable="--font-jetbrains-mono" preload />
+
+    <!-- Structured Data -->
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+  </head>
+  <body class="bg-bone text-ink font-sans antialiased selection:bg-accent selection:text-bone">
+    <a href="#main-content" class="skip-link">Skip to content</a>
+    <slot />
+  </body>
+</html>

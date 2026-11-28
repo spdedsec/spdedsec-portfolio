@@ -1,0 +1,181 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@theme {
+  --color-bone: #F7F6F2;
+  --color-ink: #0E0E0E;
+  --color-charcoal: #525252;
+  --color-hairline: #D4D4D0;
+  --color-accent: #111111;
+  --color-surface-card: #FAF9F6;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 100%;
+    line-height: 1.5;
+    font-optical-sizing: auto;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  @media (pointer: fine) {
+    html {
+      overscroll-behavior: none;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    overflow-x: clip;
+  }
+
+  #work,
+  #services,
+  #about,
+  #contact {
+    scroll-margin-top: 6.5rem;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+    font-optical-sizing: auto;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(14, 14, 14, 0.08);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+}
+
+.display-headline {
+  font-size: clamp(2.125rem, 4.6vw, 4.125rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  font-optical-sizing: auto;
+}
+
+.section-heading {
+  font-size: clamp(1.625rem, 2.8vw, 2.375rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-optical-sizing: auto;
+}
+
+.tabular-meta {
+  font-variant-numeric: tabular-nums;
+}
+
+.site-header {
+  background-color: rgba(247, 246, 242, 0.84);
+  backdrop-filter: blur(16px) saturate(180%);
+  border-bottom: 1px solid var(--color-hairline);
+}
+
+.tactile-btn {
+  transition-property: transform, background-color, border-color, color, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: center;
+}
+
+.tactile-btn:active {
+  transform: scale(0.97);
+  transition-duration: 100ms;
+  transition-timing-function: ease-out;
+}
+
+.tactile-link {
+  transition-property: color, border-color, opacity, transform;
+  transition-duration: 150ms;
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tactile-link:active {
+  transform: scale(0.98);
+  transition-duration: 100ms;
+  transition-timing-function: ease-out;
+}
+
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 60;
+  background-color: var(--color-accent);
+  color: var(--color-bone);
+  padding: 0.625rem 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border: 1px solid var(--color-ink);
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tactile-btn,
+  .tactile-link {
+    transition-property: opacity, background-color, border-color, color;
+    transition-duration: 150ms;
+  }
+
+  .tactile-btn:active,
+  .tactile-link:active {
+    transform: none !important;
+  }
+
+  .status-dot {
+    animation: none !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .site-header {
+    background-color: var(--color-bone);
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --color-charcoal: #262626;
+    --color-hairline: #737370;
+  }
+
+  .site-header {
+    background-color: var(--color-bone);
+    border-bottom-color: var(--color-ink);
+  }
+}
