@@ -20,14 +20,14 @@ const personJsonLd = buildPersonJsonLd(siteBase);
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={SITE_META.author} />
-    <meta name="theme-color" content={SITE_META.themeColor} />
+    <meta name="theme-color" content="#f7f7f5" id="meta-theme-color" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="canonical" href={canonicalUrl} />
 
@@ -51,14 +51,60 @@ const personJsonLd = buildPersonJsonLd(siteBase);
     <meta name="twitter:image:alt" content={SITE_META.ogImageAlt} />
 
     <!-- Self-hosted preloaded fonts via Astro Fonts API -->
+    <Font cssVariable="--font-display" preload />
     <Font cssVariable="--font-inter" preload />
     <Font cssVariable="--font-jetbrains-mono" preload />
+
+    <!-- Prevent theme flash before paint -->
+    <script is:inline>
+      (function () {
+        try {
+          var theme = localStorage.getItem('spdedsec-theme') || 'light';
+          if (theme !== 'dark' && theme !== 'light') theme = 'light';
+          document.documentElement.setAttribute('data-theme', theme);
+          var meta = document.getElementById('meta-theme-color');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#090909' : '#f7f7f5');
+        } catch (e) {}
+      })();
+    </script>
 
     <!-- Structured Data -->
     <script is:inline type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
   </head>
-  <body class="bg-bone text-ink font-sans antialiased selection:bg-accent selection:text-bone">
+  <body class="font-sans antialiased">
+    <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
     <a href="#main-content" class="skip-link">Skip to content</a>
     <slot />
+
+    <script is:inline>
+      (function () {
+        var bar = document.getElementById('scroll-progress');
+        if (!bar) return;
+        var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (reduced) {
+          bar.style.display = 'none';
+          return;
+        }
+        var ticking = false;
+        function update() {
+          ticking = false;
+          var doc = document.documentElement;
+          var max = doc.scrollHeight - window.innerHeight;
+          var ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+          bar.style.transform = 'scaleX(' + ratio.toFixed(4) + ')';
+        }
+        window.addEventListener(
+          'scroll',
+          function () {
+            if (!ticking) {
+              ticking = true;
+              requestAnimationFrame(update);
+            }
+          },
+          { passive: true }
+        );
+        update();
+      })();
+    </script>
   </body>
 </html>
