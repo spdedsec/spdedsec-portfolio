@@ -1,58 +1,229 @@
 ---
 import { HERO_CONTENT, HERO_META } from '../data/profile';
+
+const specimens = [
+  {
+    id: 'storefront',
+    tab: '01 / Storefront',
+    tag: 'Full-Stack D2C',
+    title: 'Shae Apparels',
+    flow: ['Next.js App Router', 'HMAC Webhook', 'Supabase RLS'],
+    metrics: [
+      { label: 'Auth', value: 'Passwordless OTP' },
+      { label: 'Checkout', value: 'Server-Verified' },
+      { label: 'Mail', value: 'Resend API' },
+    ],
+    href: 'https://shae-apparels.vercel.app',
+    cta: 'Open Storefront ↗',
+  },
+  {
+    id: 'compiler',
+    tab: '02 / Compiler',
+    tag: 'Rust 2024 Systems',
+    title: 'Shae Language v0.8.0',
+    flow: ['AST & Typecheck', '70-Opcode VM', 'Cranelift JIT'],
+    metrics: [
+      { label: 'Modules', value: '68 Rust files' },
+      { label: 'Test Suite', value: '290+ passing' },
+      { label: 'OpenVSX', value: '459 downloads' },
+    ],
+    href: 'https://github.com/spdedsec/shae',
+    cta: 'Inspect Source ↗',
+  },
+  {
+    id: 'terminal',
+    tab: '03 / CLI & TUI',
+    tag: 'Published npm Package',
+    title: '@vecsa/cli (v0.4.1)',
+    flow: ['PKCE :4020', 'Realtime WS', 'Split-Pane TUI'],
+    metrics: [
+      { label: 'Commands', value: '12 CLI + TUI' },
+      { label: 'Downloads', value: '980 / month' },
+      { label: 'Storage', value: '0600 Scoped' },
+    ],
+    href: 'https://www.npmjs.com/package/@vecsa/cli',
+    cta: 'View on npm ↗',
+  },
+] as const;
 ---
 
-<section
-  aria-labelledby="hero-heading"
-  class="py-14 sm:py-20 lg:py-24"
->
-  <div class="mx-auto max-w-6xl px-4 sm:px-8">
-    <p class="font-mono text-xs uppercase tracking-[0.12em] text-charcoal">
-      {HERO_CONTENT.eyebrow}
-    </p>
+<section aria-labelledby="hero-heading" class="editorial-hero">
+  <div class="site-container">
+    <div class="editorial-hero-grid">
+      <div data-enter>
+        <p class="section-label">
+          {HERO_CONTENT.eyebrow}
+        </p>
 
-    <h1
-      id="hero-heading"
-      class="display-headline font-semibold text-ink max-w-4xl mt-4 sm:mt-5"
-    >
-      {HERO_CONTENT.headline}
-    </h1>
+        <h1
+          id="hero-heading"
+          class="display-headline max-w-3xl mt-4"
+          style="font-size: clamp(2.15rem, 4.35vw, 3.85rem);"
+        >
+          {HERO_CONTENT.headline}
+        </h1>
 
-    <p class="mt-5 sm:mt-6 max-w-2xl text-base sm:text-lg text-charcoal leading-relaxed">
-      {HERO_CONTENT.subcopy}
-    </p>
+        <p class="hero-lead">
+          {HERO_CONTENT.subcopy}
+        </p>
 
-    <div class="mt-8 flex flex-wrap items-center gap-3">
-      <a
-        href={HERO_CONTENT.primaryCta.href}
-        class="tactile-btn inline-flex items-center justify-center bg-accent text-bone px-5 py-3 font-mono text-xs uppercase tracking-[0.1em] border border-accent hover:bg-ink/90"
+        <div class="flex flex-wrap items-center gap-3">
+          <a href={HERO_CONTENT.primaryCta.href} class="btn-primary">
+            {HERO_CONTENT.primaryCta.label}
+          </a>
+          <a
+            href={HERO_CONTENT.secondaryCta.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary"
+          >
+            {HERO_CONTENT.secondaryCta.label}
+          </a>
+        </div>
+      </div>
+
+      <aside
+        data-enter="2"
+        class="specimen-panel"
+        aria-label="Selected architecture specimen"
       >
-        {HERO_CONTENT.primaryCta.label}
-      </a>
-      <a
-        href={HERO_CONTENT.secondaryCta.href}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="tactile-btn inline-flex items-center justify-center bg-transparent text-ink px-5 py-3 font-mono text-xs uppercase tracking-[0.1em] border border-ink hover:bg-accent hover:text-bone"
-      >
-        {HERO_CONTENT.secondaryCta.label}
-      </a>
+        <div
+          class="flex items-center justify-between gap-3 pb-3 border-b"
+          style="border-color: var(--border-subtle);"
+        >
+          <span class="font-mono text-[11px] uppercase tracking-[0.1em]" style="color: var(--text-muted);">
+            Engineering Specimen
+          </span>
+          <span class="font-mono text-[11px] tabular-meta" style="color: var(--text-muted);">
+            102 PUBLIC REPOS
+          </span>
+        </div>
+
+        <div class="flex flex-wrap gap-2" role="tablist" aria-label="Architecture specimens">
+          {
+            specimens.map((spec, idx) => (
+              <button
+                type="button"
+                role="tab"
+                id={`spec-tab-${spec.id}`}
+                aria-selected={idx === 0 ? 'true' : 'false'}
+                aria-controls={`spec-panel-${spec.id}`}
+                data-specimen-tab={spec.id}
+                class="specimen-tab"
+              >
+                {spec.tab}
+              </button>
+            ))
+          }
+        </div>
+
+        {
+          specimens.map((spec, idx) => (
+            <div
+              id={`spec-panel-${spec.id}`}
+              role="tabpanel"
+              aria-labelledby={`spec-tab-${spec.id}`}
+              data-specimen-panel={spec.id}
+              hidden={idx !== 0}
+              class="arch-card p-5 flex flex-col gap-5"
+            >
+              <div class="flex items-start justify-between gap-3">
+                <div>
+                  <p class="font-mono text-[11px] uppercase tracking-[0.08em]" style="color: var(--text-muted);">
+                    {spec.tag}
+                  </p>
+                  <p
+                    class="mt-1 text-xl font-semibold tracking-[-0.02em]"
+                    style="color: var(--text-primary);"
+                  >
+                    {spec.title}
+                  </p>
+                </div>
+                <a
+                  href={spec.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="tactile-link font-mono text-xs underline underline-offset-4 shrink-0"
+                  style="color: var(--text-primary); text-decoration-color: var(--border-medium);"
+                >
+                  {spec.cta}
+                </a>
+              </div>
+
+              <div
+                class="p-3.5 border rounded-[2px]"
+                style="background: var(--bg-specimen); border-color: var(--border-subtle);"
+              >
+                <p class="font-mono text-[10px] uppercase tracking-[0.1em] mb-2.5" style="color: var(--text-muted);">
+                  Execution Pipeline
+                </p>
+                <div class="flex flex-wrap items-center gap-2 font-mono text-xs">
+                  {spec.flow.map((node, nodeIdx) => (
+                    <>
+                      <span
+                        class="px-2.5 py-1.5 border rounded-[2px]"
+                        style="background: var(--bg-card); border-color: var(--border-medium); color: var(--text-primary);"
+                      >
+                        {node}
+                      </span>
+                      {nodeIdx < spec.flow.length - 1 && (
+                        <span aria-hidden="true" style="color: var(--text-muted);">
+                          &rarr;
+                        </span>
+                      )}
+                    </>
+                  ))}
+                </div>
+              </div>
+
+              <dl
+                class="grid grid-cols-3 gap-3 pt-3 border-t"
+                style="border-color: var(--border-subtle);"
+              >
+                {spec.metrics.map((metric) => (
+                  <div class="min-w-0">
+                    <dt class="font-mono text-[10px] uppercase tracking-[0.08em]" style="color: var(--text-muted);">
+                      {metric.label}
+                    </dt>
+                    <dd
+                      class="mt-1 font-mono text-xs font-medium tabular-meta break-words"
+                      style="color: var(--text-primary);"
+                    >
+                      {metric.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))
+        }
+      </aside>
     </div>
 
-    <dl class="mt-12 sm:mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-hairline">
+    <dl
+      class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l"
+      style="border-color: var(--border-subtle);"
+    >
       {
         HERO_META.map((item) => (
-          <div class="border-r border-b border-hairline bg-surface-card p-4 sm:p-5 min-w-0">
-            <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-charcoal">
+          <div
+            class="border-r border-b p-4 sm:p-5 min-w-0"
+            style="border-color: var(--border-subtle); background: var(--bg-card);"
+          >
+            <dt class="font-mono text-[11px] uppercase tracking-[0.1em]" style="color: var(--text-muted);">
               {item.label}
             </dt>
-            <dd class="mt-1.5 font-mono text-xs sm:text-sm font-medium text-ink tabular-meta break-words">
+            <dd
+              class="mt-1.5 font-mono text-xs sm:text-sm font-medium tabular-meta break-words"
+              style="color: var(--text-primary);"
+            >
               {item.href ? (
                 <a
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="tactile-link underline decoration-hairline underline-offset-4 hover:decoration-ink"
+                  class="tactile-link underline underline-offset-4"
+                  style="text-decoration-color: var(--border-medium);"
                 >
                   {item.value}
                 </a>
@@ -66,3 +237,33 @@ import { HERO_CONTENT, HERO_META } from '../data/profile';
     </dl>
   </div>
 </section>
+
+<script is:inline>
+  (function () {
+    var tabs = document.querySelectorAll('[data-specimen-tab]');
+    var panels = document.querySelectorAll('[data-specimen-panel]');
+    if (!tabs.length || !panels.length) return;
+
+    function activate(id) {
+      tabs.forEach(function (tab) {
+        var match = tab.getAttribute('data-specimen-tab') === id;
+        tab.setAttribute('aria-selected', match ? 'true' : 'false');
+      });
+      panels.forEach(function (panel) {
+        var match = panel.getAttribute('data-specimen-panel') === id;
+        if (match) {
+          panel.removeAttribute('hidden');
+        } else {
+          panel.setAttribute('hidden', '');
+        }
+      });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var id = tab.getAttribute('data-specimen-tab');
+        if (id) activate(id);
+      });
+    });
+  })();
+</script>

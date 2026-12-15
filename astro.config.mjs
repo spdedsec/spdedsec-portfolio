@@ -20,6 +20,16 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.fontsource(),
+      name: 'Special Gothic Expanded One',
+      cssVariable: '--font-display',
+      weights: [400],
+      styles: ['normal'],
+      subsets: ['latin'],
+      display: 'swap',
+      fallbacks: ['Inter', 'system-ui', 'sans-serif'],
+    },
+    {
+      provider: fontProviders.fontsource(),
       name: 'Inter',
       cssVariable: '--font-inter',
       weights: [400, 500, 600],

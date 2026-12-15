@@ -3,47 +3,56 @@ import { ABOUT_BIO } from '../data/profile';
 import { CAPABILITIES } from '../data/capabilities';
 ---
 
-<section
-  id="about"
-  aria-labelledby="about-heading"
-  class="border-t border-hairline py-16 sm:py-24"
->
-  <div class="mx-auto max-w-6xl px-4 sm:px-8">
-    <p class="font-mono text-xs uppercase tracking-[0.12em] text-charcoal tabular-meta">
-      03 / Background &amp; Capabilities
-    </p>
-    <h2 id="about-heading" class="section-heading font-semibold text-ink mt-2">
+<section id="about" aria-labelledby="about-heading" class="band-secondary">
+  <div class="site-container">
+    <span class="section-label tabular-meta">03 / Background &amp; Capabilities</span>
+    <h2 id="about-heading" class="section-title mt-2">
       {ABOUT_BIO.heading}
     </h2>
 
-    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
-      <div class="lg:col-span-7 space-y-4">
-        <p class="text-lg sm:text-xl font-medium text-ink leading-snug tracking-[-0.015em]">
+    <div class="mt-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
+      <div class="lg:col-span-7 space-y-5">
+        <p
+          class="text-lg sm:text-xl font-medium leading-snug tracking-[-0.015em]"
+          style="color: var(--text-primary);"
+        >
           {ABOUT_BIO.lead}
         </p>
         {
           ABOUT_BIO.paragraphs.map((paragraph) => (
-            <p class="text-sm sm:text-base text-charcoal leading-relaxed">
+            <p class="text-sm sm:text-base leading-relaxed" style="color: var(--text-secondary);">
               {paragraph}
             </p>
           ))
         }
       </div>
 
-      <dl class="lg:col-span-5 grid grid-cols-1 border-t border-l border-hairline self-start">
+      <dl
+        class="lg:col-span-5 arch-card self-start overflow-hidden"
+      >
         {
-          ABOUT_BIO.credentials.map((cred) => (
-            <div class="border-r border-b border-hairline bg-surface-card p-4 sm:p-5">
-              <dt class="font-mono text-[11px] uppercase tracking-[0.1em] text-charcoal">
+          ABOUT_BIO.credentials.map((cred, idx) => (
+            <div
+              class={`p-4 sm:p-5 ${idx > 0 ? 'border-t' : ''}`}
+              style="border-color: var(--border-subtle);"
+            >
+              <dt
+                class="font-mono text-[11px] uppercase tracking-[0.1em]"
+                style="color: var(--text-muted);"
+              >
                 {cred.label}
               </dt>
-              <dd class="mt-1 font-mono text-xs sm:text-sm font-medium text-ink tabular-meta">
+              <dd
+                class="mt-1.5 font-mono text-xs sm:text-sm font-medium tabular-meta"
+                style="color: var(--text-primary);"
+              >
                 {'href' in cred && cred.href ? (
                   <a
                     href={cred.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="tactile-link underline decoration-hairline underline-offset-4 hover:decoration-ink"
+                    class="tactile-link underline underline-offset-4"
+                    style="text-decoration-color: var(--border-medium);"
                   >
                     {cred.value}
                   </a>
@@ -57,18 +66,32 @@ import { CAPABILITIES } from '../data/capabilities';
       </dl>
     </div>
 
-    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-hairline border border-hairline">
+    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
       {
         CAPABILITIES.map((cap) => (
-          <article class="bg-bone p-5 sm:p-6 min-w-0">
-            <p class="font-mono text-xs tabular-meta text-charcoal">{cap.index}</p>
-            <h3 class="mt-2 text-base font-semibold tracking-[-0.01em] text-ink">
-              {cap.title}
-            </h3>
-            <p class="mt-2 text-xs sm:text-sm text-charcoal leading-relaxed">
-              {cap.summary}
-            </p>
-            <ul class="mt-4 pt-4 border-t border-hairline space-y-1.5 font-mono text-xs text-ink">
+          <article class="arch-card arch-card-hover p-6 min-w-0 flex flex-col justify-between">
+            <div>
+              <span
+                class="font-mono text-xs tabular-meta px-2 py-0.5 border rounded-[2px]"
+                style="background: var(--bg-specimen); border-color: var(--border-subtle); color: var(--text-muted);"
+              >
+                {cap.index}
+              </span>
+              <h3
+                class="mt-4 text-base font-semibold tracking-[-0.01em]"
+                style="color: var(--text-primary);"
+              >
+                {cap.title}
+              </h3>
+              <p class="mt-2 text-xs sm:text-sm leading-relaxed" style="color: var(--text-secondary);">
+                {cap.summary}
+              </p>
+            </div>
+
+            <ul
+              class="mt-5 pt-4 border-t space-y-2 font-mono text-xs"
+              style="border-color: var(--border-subtle); color: var(--text-primary);"
+            >
               {cap.items.map((item) => (
                 <li>{item}</li>
               ))}
